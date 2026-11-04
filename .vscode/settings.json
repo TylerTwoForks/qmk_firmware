@@ -53,5 +53,6 @@
             "fileMatch": ["keymap.json"],
             "url": "./data/schemas/keymap.jsonschema"
         }
-    ]
+    ],
+    "cmake.sourceDirectory": "/home/tylertwoforks/repos/qmk_firmware/lib/pico-sdk/src/rp2040"
 }

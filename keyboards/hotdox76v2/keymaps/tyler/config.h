@@ -23,5 +23,9 @@
 #define NO_AUTO_SHIFT_ALPHA
 #define AUTO_SHIFT_TIMEOUT 120
 
+// The right pinky is slower than the rest, so its keys need a longer hold
+// before auto-shift fires. See get_autoshift_timeout in keymap.c.
+#define AUTO_SHIFT_TIMEOUT_PER_KEY
+
 #define SPLIT_LAYER_STATE_ENABLE
 #define MASTER_RIGHT

@@ -157,13 +157,16 @@ char chordal_hold_handedness(keypos_t key) {
     return key.row < MATRIX_ROWS / 2 ? 'L' : 'R';
 }
 
-uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
+// Right-pinky keys hold slower than the rest of the hand, so a normal tap kept
+// tripping auto-shift and sending the shifted symbol instead.
+uint16_t get_autoshift_timeout(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
+        case KC_QUOT:
         case KC_SCLN:
         case KC_SLSH:
             return 250;
         default:
-            return TAPPING_TERM;
+            return AUTO_SHIFT_TIMEOUT;
     }
 }
 
