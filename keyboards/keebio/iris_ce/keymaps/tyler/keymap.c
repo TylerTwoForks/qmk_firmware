@@ -155,24 +155,30 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case END_OS_AWARE:
             if (record->event.pressed){
-                #if defined (OS_DETECTION_ENABLED)
+                #if defined(OS_DETECTION_ENABLE)
                     if(host == OS_MACOS){
                         SEND_STRING(KEY_APPLE_KEY_ACTION(X_RIGHT));
                     }else{
-                        tap_code(KC_END)
+                        tap_code(KC_END);
                     }
+                #else
+                    tap_code(KC_END);
                 #endif
             }
+            break;
         case HOME_OS_AWARE:
             if (record->event.pressed){
-                #if defined (OS_DETECTION_ENABLED)
+                #if defined(OS_DETECTION_ENABLE)
                     if(host == OS_MACOS){
                         SEND_STRING(KEY_APPLE_KEY_ACTION(X_LEFT));
                     }else{
-                        tap_code(KC_HOME)
+                        tap_code(KC_HOME);
                     }
+                #else
+                    tap_code(KC_HOME);
                 #endif
             }
+            break;
         case COPY_OS_AWARE:
             if (record->event.pressed){
                 #if defined(OS_DETECTION_ENABLE)
