@@ -12,6 +12,7 @@
 #define LGUI_MT_S LGUI_T(KC_S)
 
 #define LCTL_MT_N LCTL_T(KC_N)
+#define RCTL_MT_N RCTL_T(KC_N)
 #define RCTL_MT_I RCTL_T(KC_I)
 
 #define LCTL_MT_S LCTL_T(KC_S)
@@ -26,19 +27,23 @@
 
 #define TAPPING_TERM 210
 #define COMBO_TERM 30
-// #define RETRO_TAPPING
+#define QUICK_TAP_TERM 0
+
+// A mod-tap only holds when chorded with the opposite hand, and never during
+// fast typing. Together these keep rolls off the mod-taps on the alpha rows.
+#define CHORDAL_HOLD
+#define FLOW_TAP_TERM 150
+
+// A mod-tap held past the tapping term still emits its tap on release, so a
+// slow finger cannot swallow the keystroke entirely.
+#define RETRO_TAPPING
 
 #define NO_AUTO_SHIFT_ALPHA
 #define AUTO_SHIFT_TIMEOUT 120
 
-//A mod-tap key will only trigger its hold behavior if no other key was pressed within the last N milliseconds. 
-// During fast typing, keys are pressed in rapid succession (well under 150ms apart), 
-// so the mod never activates. When you intentionally hold Ctrl, you naturally pause before pressing it.
-#define REQUIRE_PRIOR_IDLE_MS 120
-
-// #define RETRO_SHIFT
-#define QUICK_TAP_TERM 0
-#define PERMISSIVE_HOLD
+// The right pinky is slower than the rest, so its keys need a longer hold
+// before auto-shift fires. See get_autoshift_timeout in keymap.c.
+#define AUTO_SHIFT_TIMEOUT_PER_KEY
 
 #define SPLIT_LAYER_STATE_ENABLE
 #define SPLIT_OLED_ENABLE

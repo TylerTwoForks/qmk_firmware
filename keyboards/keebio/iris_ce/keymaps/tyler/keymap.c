@@ -298,6 +298,29 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record){
     }
 };
 
+// Rows 0-4 are the left half and 5-9 the right, with each half's thumb cluster
+// on its lowest row (4 and 9). Thumbs are exempt so same-hand chords like
+// Ctrl+Backspace still hold.
+char chordal_hold_handedness(keypos_t key) {
+    if (key.row == 4 || key.row == MATRIX_ROWS - 1) {
+        return '*';
+    }
+    return key.row < MATRIX_ROWS / 2 ? 'L' : 'R';
+}
+
+// Right-pinky keys hold slower than the rest of the hand, so a normal tap kept
+// tripping auto-shift and sending the shifted symbol instead.
+uint16_t get_autoshift_timeout(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case KC_QUOT:
+        case KC_SCLN:
+        case KC_SLSH:
+            return 250;
+        default:
+            return AUTO_SHIFT_TIMEOUT;
+    }
+}
+
 
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -324,7 +347,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
      KC_ESC,  KC_A,    KC_S,      KC_D,    KC_F,    KC_G,                             KC_H,    KC_J,     KC_K,   RCTL_MT_L, KC_SCLN, KC_QUOT,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤:
-     KC_BSLS, KC_Z,    KC_X,    KC_C,    KC_V,   LCTL_MT_B, KC_TAB,           KC_RALT, KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_EQUAL,
+     KC_BSLS, KC_Z,    KC_X,    KC_C,    KC_V,   LCTL_MT_B, KC_TAB,           KC_RALT, RCTL_MT_N, KC_M,  KC_COMM, KC_DOT,  KC_SLSH, KC_EQUAL,
   //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
                                   OSL(_LOWER), KC_LSFT, KC_BSPC,                 KC_SPC,  KC_RSFT, OSL(_RAISE)
                                 // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
